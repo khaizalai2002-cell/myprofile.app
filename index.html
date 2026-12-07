@@ -1,1 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casewell Phone Cases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident, friendly local shop website
+   IDEA the shop's slatwall display of cases, each case a little product in its own colour
+   PICTURE three large drawn cases fanned out on a cobalt wall, then every catalogue card draws its own case
+   COLOUR cobalt #2443ff field, white, ink #0f1120, blush pink #ff9cc2 accent, WhatsApp green only on WhatsApp buttons
+   TYPE Archivo 800 display + Inter text
+   LAYOUT laptop: title and actions left over the cobalt band, fanned cases right; phone: title, cases, buttons stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f1c);--ink:light-dark(#0f1120,#eef0ff);--mute:light-dark(#555a72,#a7abc6);--card:light-dark(#f3f4fb,#171a2c);--line:light-dark(#e1e3ef,#2a2e48);--co:#2443ff;--coD:light-dark(#2443ff,#1a2fc4);--pk:#ff9cc2;--wa:#1faa59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid transparent;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.wa{background:var(--wa);color:#fff}
+.wa:hover{background:#178a48}
+.ghost{border-color:currentColor;background:transparent;color:inherit}
+.wa svg{width:20px;height:20px;fill:#fff}
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:var(--coD);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;padding-inline:max(5vw,16px)}
+.logo{font:800 22px Archivo,sans-serif;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:16px;height:26px;border-radius:5px;background:var(--pk);display:inline-block;box-shadow:inset 0 0 0 3px #fff}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:500}
+.links a:hover{background:rgba(255,255,255,.14)}
+#menu{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+#bagBtn{position:relative;background:#fff;color:var(--co);border:0;border-radius:999px;min-height:40px;padding:0 14px;font:600 15px Inter;cursor:pointer}
+#bagN{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--pk);color:#0f1120;font-size:13px;margin-left:6px}
+/* hero */
+.hero{background:var(--coD);color:#fff;padding-top:clamp(24px,4vw,56px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800}
+.hero .txt{padding-bottom:clamp(32px,5vw,72px)}
+.hero p.lead{font-size:18px;max-width:34em;margin:20px 0 28px;color:#dfe3ff}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:32px;font-size:15px;color:#dfe3ff}
+.facts b{display:block;font:800 26px Archivo;color:#fff}
+.stage{position:relative;height:clamp(320px,42vw,520px)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.fan{transform-origin:50% 100%;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fan{animation:none}html{scroll-behavior:auto}}
+/* catalogue */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:28px}
+.head p{color:var(--mute);max-width:36em;margin-top:10px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools select,.tools input{min-height:44px;font:16px Inter;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.tools input{flex:1 1 200px;max-width:280px}
+.tools .r{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card .pic{border-radius:14px;height:220px;display:grid;place-items:center;position:relative}
+.card .pic svg{height:190px;width:auto}
+.tag{position:absolute;top:10px;left:10px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.price{font:800 20px Archivo;white-space:nowrap}
+.card small{color:var(--mute);font-size:14px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+.cta{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:auto}
+.cta .btn{min-height:44px;padding:0 14px;font-size:15px}
+.add{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer}
+.add.on{background:var(--pk);border-color:var(--pk);color:#0f1120}
+.empty{padding:40px;text-align:center;color:var(--mute);grid-column:1/-1}
+/* services */
+.svc{background:var(--card)}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.s{background:var(--bg);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.s svg{width:56px;height:56px}
+.s p{color:var(--mute);font-size:15px}
+.s .from{margin-top:auto;font-weight:600;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;counter-reset:st}
+.st{display:flex;gap:14px;align-items:flex-start}
+.st span{flex:none;width:44px;height:44px;border-radius:50%;background:var(--co);color:#fff;display:grid;place-items:center;font:800 18px Archivo}
+.st p{color:var(--mute);font-size:15px}
+/* testimonials */
+.rev{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.q{flex:0 0 min(360px,85%);scroll-snap-align:start;background:var(--co);color:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.q:nth-child(3n+2){background:var(--pk);color:#0f1120}
+.q:nth-child(3n){background:var(--card);color:var(--ink)}
+.q blockquote{margin:0;font-size:18px;line-height:1.45}
+.q .stars{letter-spacing:2px;font-size:18px}
+.q .who{margin-top:auto;display:flex;gap:12px;align-items:center;font-size:15px}
+.q .av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.3);display:grid;place-items:center;font:800 17px Archivo;flex:none}
+.q:nth-child(3n) .av{background:var(--co);color:#fff}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+/* faq + contact */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+details{border-bottom:1.5px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:8px}
+.contact{background:var(--coD);color:#fff;border-radius:28px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:16px}
+.contact p{color:#dfe3ff}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}
+.contact dt{color:#b9c1ff}
+.contact dd{margin:0}
+footer{background:#0b0d1a;color:#c7cae0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+/* floating + drawer */
+.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none}
+.float svg{width:32px;height:32px;fill:#fff}
+.float::after{content:"Chat with us";position:absolute;right:70px;background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:8px;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.float:hover::after{opacity:1}
+#drawer{position:fixed;inset:0;z-index:50;display:none}
+#drawer.open{display:block}
+#drawer .sh{position:absolute;inset:0;background:rgba(5,7,20,.5)}
+#drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--bg);padding:22px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.li svg{height:56px;width:auto}
+.li small{color:var(--mute)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pn label{font-weight:600;font-size:15px}
+.pn input,.pn textarea{width:100%;font:16px Inter;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.x{align-self:flex-end;background:none;border:0;font-size:28px;color:var(--ink);cursor:pointer;width:44px;height:44px}
+@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}#menu{display:block}.links.show{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--coD);padding:8px 16px 16px}}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.stage{height:300px;order:2}.hero .acts{order:3}.steps,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.card .row{flex-direction:column;gap:2px}.card h3{font-size:17px}.facts{gap:10px 20px}.sgrid{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:10px;border-radius:16px}.card .pic{height:170px}.card .pic svg{height:150px}.cta{grid-template-columns:1fr}.cta .add{width:100%}.tools .r{margin-left:0;width:100%}.tools .r select{flex:1}.tools input{max-width:none}.float::after{display:none}}
+@media(max-width:380px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wai" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></symbol></svg>
 
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Casewell</a>
+  <div class="links" id="links"><a href="#shop">Shop</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+  <button id="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button id="bagBtn" aria-label="Open enquiry list">Enquiry<span id="bagN">0</span></button>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="txt">
+    <h1>Cases that fit your phone and your style</h1>
+    <p class="lead">Slim, clear, rugged and leather cases for iPhone, Samsung, Google Pixel and more. Pick a design, send us a WhatsApp, and we'll confirm stock for your exact model.</p>
+    <div class="acts">
+      <a class="btn wa" id="heroWa" href="#"><svg><use href="#wai"/></svg>Enquire on WhatsApp</a>
+      <a class="btn ghost" href="#shop">Browse cases</a>
+    </div>
+    <div class="facts"><div><b>120+</b>phone models</div><div><b>Same day</b>pickup in store</div><div><b>Custom</b>photo printing</div></div>
+  </div>
+  <div class="stage" aria-hidden="true"><svg id="heroSvg"></svg></div>
+</div></header>
+
+<section class="band" id="shop"><div class="wrap">
+  <div class="head"><div><h2>Shop our cases</h2><p>Tap a colour to preview it. Add cases to your enquiry list and send them all to us in one WhatsApp message.</p></div></div>
+  <div class="tools">
+    <div id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <div class="r">
+      <input id="q" type="search" placeholder="Search cases" aria-label="Search cases">
+      <select id="model" aria-label="Phone model"></select>
+      <select id="sort" aria-label="Sort"><option value="pop">Popular</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band svc" id="services"><div class="wrap">
+  <div class="head"><div><h2>More than cases</h2><p>Everything to protect and personalise your phone, done in store while you wait.</p></div></div>
+  <div class="sgrid" id="sgrid"></div>
+  <div class="steps">
+    <div class="st"><span>1</span><div><h3>Choose</h3><p>Browse the catalogue and add the cases you like to your enquiry list.</p></div></div>
+    <div class="st"><span>2</span><div><h3>WhatsApp us</h3><p>Send the list with your phone model. We reply with stock and a final price.</p></div></div>
+    <div class="st"><span>3</span><div><h3>Pick up or deliver</h3><p>Collect in store the same day, or we ship to your door in 1 to 3 days.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="reviews"><div class="wrap">
+  <div class="head"><div><h2>What customers say</h2></div><div class="arrows"><button id="prev" aria-label="Previous review">←</button><button id="next" aria-label="Next review">→</button></div></div>
+  <div class="rev" id="rev" tabindex="0" aria-label="Customer reviews"></div>
+  <p class="note">Sample reviews for layout. Replace them with real reviews from your customers before going live.</p>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap two">
+  <div><h2 style="margin-bottom:12px">Questions</h2><div id="faqs"></div></div>
+  <div class="contact" id="contact">
+    <h2>Visit or message us</h2>
+    <p>The fastest way to reach us is WhatsApp. Send your phone model and the case you like and we'll reply within the hour during opening times.</p>
+    <dl>
+      <dt>WhatsApp</dt><dd id="waTxt"></dd>
+      <dt>Shop</dt><dd>12 Market Street, Ground Floor</dd>
+      <dt>Hours</dt><dd>Mon to Sat, 10am to 9pm<br>Sun, 11am to 6pm</dd>
+    </dl>
+    <div class="acts"><a class="btn wa" id="contactWa" href="#"><svg><use href="#wai"/></svg>Chat on WhatsApp</a></div>
+    <p class="note" style="color:#b9c1ff">Shop name, address and prices are samples: change them in the CONFIG block at the top of the script.</p>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap"><span>© <span id="yr"></span> Casewell Phone Cases</span><span>Cases · Screen protectors · Custom prints</span></div></footer>
+
+<a class="float" id="floatWa" href="#" aria-label="Chat with us on WhatsApp"><svg><use href="#wai"/></svg></a>
+
+<div id="drawer" role="dialog" aria-modal="true" aria-label="Enquiry list"><div class="sh" id="sh"></div><div class="pn">
+  <button class="x" id="closeD" aria-label="Close">×</button>
+  <h2 style="font-size:32px">Your enquiry</h2>
+  <div id="items"></div>
+  <label for="cname">Your name</label><input id="cname" autocomplete="name">
+  <label for="cmodel">Your phone model</label><input id="cmodel" placeholder="e.g. iPhone 16 Pro">
+  <label for="cnote">Notes</label><textarea id="cnote" rows="3" placeholder="Delivery or pickup, custom print idea..."></textarea>
+  <a class="btn wa" id="sendWa" href="#"><svg><use href="#wai"/></svg>Send on WhatsApp</a>
+  <p class="note">This opens WhatsApp with your list filled in. Nothing is sent until you press send there.</p>
+</div></div>
+
+<script>
+{
+const CONFIG={shop:"Casewell",wa:"601119507508",waShow:"+60 11-1950 7508",cur:"RM"};
+const fmt=n=>CONFIG.cur+n.toFixed(2);
+const waLink=t=>"https://wa.me/"+CONFIG.wa+"?text="+encodeURIComponent(t);
+const C={ink:"#0f1120",white:"#f4f4f6",pink:"#ff9cc2",cobalt:"#2443ff",sage:"#9db8a0",sand:"#e8d6bd",tan:"#a86b3c",cherry:"#d7263d",lilac:"#b9a7ff",clear:"#dfe8f5",black:"#22242c",olive:"#6b6f3a",sky:"#8fd3ff",lemon:"#ffe066"};
+const P=[
+{id:1,n:"Featherlight Clear",cat:"Clear",d:"Anti-yellow TPU, 1.2mm",p:12.9,pat:"clear",cols:["clear","pink","sky"],models:"all",tag:"Best seller"},
+{id:2,n:"Silk Silicone",cat:"Silicone",d:"Soft-touch, microfibre lining",p:15.9,pat:"solid",cols:["lilac","sage","cherry","ink"],models:"all"},
+{id:3,n:"Armour Pro",cat:"Rugged",d:"3m drop tested, kickstand",p:24.9,pat:"rugged",cols:["black","olive","cobalt"],models:"all",tag:"Toughest"},
+{id:4,n:"Heritage Leather",cat:"Leather",d:"Full-grain leather, ages beautifully",p:34.9,pat:"leather",cols:["tan","black","sand"],models:["iPhone","Samsung"]},
+{id:5,n:"Wallet Folio",cat:"Leather",d:"3 card slots, magnetic flap",p:29.9,pat:"folio",cols:["sand","tan","ink"],models:"all"},
+{id:6,n:"MagSnap Frost",cat:"Clear",d:"Matte frosted back, magnetic ring",p:19.9,pat:"frost",cols:["clear","black","lilac"],models:["iPhone","Pixel"],tag:"New"},
+{id:7,n:"Riviera Stripe",cat:"Printed",d:"Hard shell, scratch-proof print",p:16.9,pat:"stripe",cols:["cobalt","cherry","sage"],models:"all"},
+{id:8,n:"Polka Pop",cat:"Printed",d:"Glossy shell, raised dots grip",p:16.9,pat:"dots",cols:["pink","lemon","sky"],models:"all"},
+{id:9,n:"Marble Stone",cat:"Printed",d:"Glass back, metal-edge camera ring",p:21.9,pat:"marble",cols:["white","black","sage"],models:["iPhone","Samsung"]},
+{id:10,n:"Your Photo Case",cat:"Custom",d:"Print any photo or name, ready in 1 hour",p:27.9,pat:"photo",cols:["white","ink"],models:"all",tag:"Custom"},
+{id:11,n:"Grip Ridge",cat:"Rugged",d:"Ribbed sides, raised camera lip",p:18.9,pat:"ridge",cols:["ink","cherry","sky"],models:"all"},
+{id:12,n:"Kids Bumper",cat:"Silicone",d:"Extra-thick corners, strap loop",p:14.9,pat:"bumper",cols:["lemon","pink","sky"],models:["Samsung","Pixel","Xiaomi"]}];
+const MODELS=["All phones","iPhone","Samsung","Pixel","Xiaomi","OPPO / vivo"];
+const SV=[
+{n:"Custom photo cases",d:"Send a photo or name on WhatsApp; we print it while you wait.",f:"From "+CONFIG.cur+"27.90",ic:'<rect x="14" y="4" width="28" height="48" rx="7" fill="#ff9cc2"/><circle cx="28" cy="30" r="8" fill="#2443ff"/><path d="M14 44l10-9 8 6 10-8v12a7 7 0 0 1-7 7H21a7 7 0 0 1-7-7Z" fill="#0f1120" opacity=".8"/>'},
+{n:"Screen protectors",d:"Tempered glass and privacy film, fitted bubble-free in store.",f:"From "+CONFIG.cur+"8.90",ic:'<rect x="14" y="4" width="28" height="48" rx="7" fill="#2443ff"/><rect x="18" y="9" width="20" height="38" rx="3" fill="#dfe8f5"/><path d="M20 14l14 14" stroke="#fff" stroke-width="3"/>'},
+{n:"Bulk and corporate",d:"Logo-printed cases for teams, events and gifts. Discounts from 20 pieces.",f:"Quote on request",ic:'<rect x="6" y="10" width="22" height="40" rx="6" fill="#9db8a0"/><rect x="18" y="6" width="22" height="40" rx="6" fill="#ff9cc2"/><rect x="30" y="2" width="22" height="40" rx="6" fill="#2443ff"/>'},
+{n:"Delivery",d:"Same-day local delivery, or nationwide shipping in 1 to 3 working days.",f:"Free over "+CONFIG.cur+"40",ic:'<rect x="4" y="18" width="30" height="22" rx="3" fill="#2443ff"/><path d="M34 24h10l8 8v8H34Z" fill="#ff9cc2"/><circle cx="14" cy="44" r="5" fill="#0f1120"/><circle cx="42" cy="44" r="5" fill="#0f1120"/>'}];
+const REV=[
+{t:"Got the Armour Pro for my Galaxy and it survived a fall down the stairs the same week. Great fit, buttons still click nicely.",w:"Aina R.",m:"Galaxy S24"},
+{t:"Sent a photo of my cat on WhatsApp in the morning and picked up the case after lunch. The print is sharp and hasn't faded.",w:"Daniel K.",m:"iPhone 15"},
+{t:"Very quick replies. They checked stock for my older Pixel and set aside two colours so I could choose in store.",w:"Mei L.",m:"Pixel 7a"},
+{t:"Ordered 30 logo cases for our team. Clear quote, neat printing and delivered before our event.",w:"Hafiz S.",m:"Corporate order"},
+{t:"The clear case is still clear after months. Fitted my screen protector for me too, no bubbles.",w:"Priya N.",m:"iPhone 16 Pro"}];
+const FAQ=[
+["Do you have a case for my phone model?","We stock 120+ models across iPhone, Samsung, Pixel, Xiaomi, OPPO and vivo. Send your exact model on WhatsApp and we'll confirm in minutes."],
+["How long does a custom photo case take?","About one hour in store. For delivery orders we print the same day and ship the next working day."],
+["Can I return or exchange a case?","Unused cases in original packaging can be exchanged within 7 days. Custom printed cases can't be exchanged unless faulty."],
+["How do I pay?","Cash, card and bank transfer in store. For delivery we send payment details on WhatsApp after confirming your order."]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let uid=0;
+function caseSVG(col,pat,w){
+  const c=C[col]||col,id="k"+(uid++),clear=col==="clear";
+  const dark=["ink","black","cobalt","cherry","olive","tan"].includes(col);
+  const fg=dark?"rgba(255,255,255,.85)":"#0f1120";
+  let fill="";
+  if(pat==="stripe")fill=[0,1,2,3,4,5,6].map(i=>`<rect x="0" y="${i*34}" width="120" height="16" fill="#fff" opacity=".85"/>`).join("");
+  if(pat==="dots")for(let y=0;y<9;y++)for(let x=0;x<5;x++)fill+=`<circle cx="${12+x*24+(y%2)*12}" cy="${14+y*26}" r="6" fill="${y%3?"#fff":"#0f1120"}" opacity=".85"/>`;
+  if(pat==="marble")fill=`<path d="M-10 60C30 40 40 90 80 70s50 10 60 0M-10 140c40-30 60 20 90 0s40-30 60-10M10 210c20-30 60-10 80-40" stroke="${dark?"#fff":"#8a8fa6"}" stroke-width="2.5" fill="none" opacity=".7"/>`;
+  if(pat==="rugged")fill=`<rect x="0" y="0" width="120" height="230" fill="none" stroke="${fg}" stroke-width="10" opacity=".25"/><path d="M20 150h80M20 165h80M20 180h80" stroke="${fg}" stroke-width="4" opacity=".3"/>`;
+  if(pat==="ridge")fill=[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<rect x="${4+i*11}" y="96" width="5" height="134" rx="2" fill="${fg}" opacity=".18"/>`).join("");
+  if(pat==="leather")fill=`<rect x="7" y="7" width="106" height="216" rx="18" fill="none" stroke="${dark?"#f0d9b5":"#7a4a25"}" stroke-width="1.8" stroke-dasharray="4 4" opacity=".8"/>`;
+  if(pat==="folio")fill=`<rect x="0" y="0" width="120" height="230" fill="#000" opacity=".12"/><rect x="0" y="120" width="120" height="30" fill="${fg}" opacity=".18"/><circle cx="104" cy="135" r="6" fill="#d8c08a"/>`;
+  if(pat==="frost")fill=`<circle cx="60" cy="140" r="34" fill="none" stroke="${clear?"#6b7593":"#fff"}" stroke-width="6" opacity=".6"/>`;
+  if(pat==="photo")fill=`<rect x="0" y="110" width="120" height="120" fill="#ffd2a8"/><circle cx="88" cy="128" r="12" fill="#ffe066"/><path d="M0 200l34-40 26 26 22-18 38 40v22H0Z" fill="#2443ff"/><path d="M0 230l46-44 30 26 44-28v46Z" fill="#1a2fc4"/><text x="60" y="100" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="18" fill="${fg}">MAYA</text>`;
+  if(pat==="bumper")fill=`<rect x="0" y="0" width="120" height="230" rx="24" fill="none" stroke="${fg}" stroke-width="12" opacity=".18"/>`;
+  return `<svg viewBox="-6 -6 136 248" width="${w||120}" role="img" aria-label="${esc(col)} case"><defs><clipPath id="${id}"><rect x="0" y="0" width="120" height="230" rx="22"/></clipPath><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+  <rect x="4" y="8" width="120" height="230" rx="22" fill="#000" opacity=".14"/>
+  <g clip-path="url(#${id})"><rect width="120" height="230" fill="${c}" opacity="${clear?.55:1}"/>${fill}<rect width="120" height="230" fill="url(#${id}g)"/></g>
+  <rect x="1" y="1" width="118" height="228" rx="21" fill="none" stroke="${clear?"#9aa6c4":"#000"}" stroke-opacity="${clear?.9:.15}" stroke-width="2"/>
+  <rect x="12" y="12" width="46" height="50" rx="13" fill="${clear?"#c7d2e6":"#000"}" opacity="${clear?1:.22}"/>
+  <circle cx="26" cy="27" r="8.5" fill="#1b1d29"/><circle cx="26" cy="27" r="3.5" fill="#3a4a8f"/><circle cx="26" cy="48" r="8.5" fill="#1b1d29"/><circle cx="26" cy="48" r="3.5" fill="#3a4a8f"/><circle cx="45" cy="37" r="4" fill="#fff" opacity=".85"/></svg>`;
+}
+/* hero */
+{
+  const s=$("#heroSvg");
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+    const h=Math.min(H*.86,W*.62),w=h*136/248,cx=W/2,base=H+h*.06;
+    const set=[["pink","dots",-16,-w*.82],["cobalt","stripe",14,w*.82],["clear","clear",0,0]];
+    s.innerHTML=`<ellipse cx="${cx}" cy="${H-2}" rx="${w*1.9}" ry="16" fill="#000" opacity=".18"/>`+set.map(([c,p,r,dx],i)=>`<g class="fan" style="animation-delay:${i*.12}s"><g transform="translate(${cx+dx-w/2} ${base-h-(i==2?h*.05:0)}) rotate(${r} ${w/2} ${h})">${caseSVG(c,p,w).replace("<svg ",`<svg height="${h}" `)}</g></g>`).join("");};
+  const ro=new ResizeObserver(draw);ro.observe(s);
+}
+/* catalogue */
+const cats=["All","Clear","Silicone","Rugged","Leather","Printed","Custom"];
+let cat="All",bag=[];
+const pick={};P.forEach(p=>pick[p.id]=p.cols[0]);
+try{bag=JSON.parse(localStorage.getItem("cw-bag")||"[]")}catch(e){bag=[]}
+$("#cats").innerHTML=cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c==="All"}">${c}</button>`).join("");
+$("#model").innerHTML=MODELS.map(m=>`<option>${m}</option>`).join("");
+const bgFor=c=>`color-mix(in srgb,${C[c]} 22%,var(--bg))`;
+function render(){
+  const q=$("#q").value.trim().toLowerCase(),m=$("#model").value,so=$("#sort").value;
+  let L=P.filter(p=>(cat==="All"||p.cat===cat)&&(m==="All phones"||p.models==="all"||p.models.includes(m))&&(!q||(p.n+" "+p.d+" "+p.cat).toLowerCase().includes(q)));
+  if(so==="lo")L=[...L].sort((a,b)=>a.p-b.p);if(so==="hi")L=[...L].sort((a,b)=>b.p-a.p);
+  $("#grid").innerHTML=L.length?L.map(p=>{const inBag=bag.some(b=>b.id===p.id&&b.col===pick[p.id]);return `<article class="card" data-id="${p.id}">
+    <div class="pic" style="background:${bgFor(pick[p.id])}">${p.tag?`<span class="tag">${p.tag}</span>`:""}${caseSVG(pick[p.id],p.pat)}</div>
+    <div class="row"><h3>${p.n}</h3><span class="price">${fmt(p.p)}</span></div>
+    <small>${p.d}</small>
+    <div class="sw">${p.cols.map(c=>`<button data-col="${c}" style="background:${C[c]}" aria-label="${c}" aria-pressed="${c===pick[p.id]}"></button>`).join("")}</div>
+    <div class="cta"><a class="btn wa" href="${waLink(`Hi ${CONFIG.shop}! I'm interested in the ${p.n} (${pick[p.id]}, ${fmt(p.p)}). Is it available for my phone: `)}" target="_blank" rel="noopener"><svg><use href="#wai"/></svg>Enquire</a><button class="add ${inBag?"on":""}" data-add aria-label="${inBag?"Remove from":"Add to"} enquiry list">${inBag?"✓":"+"}</button></div>
+  </article>`}).join(""):`<p class="empty">No cases match. Try another model or <button class="chip" id="reset">clear filters</button></p>`;
+}
+$("#cats").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;document.querySelectorAll("#cats .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render();};
+["q","model","sort"].forEach(i=>$("#"+i).addEventListener("input",render));
+$("#grid").onclick=e=>{
+  if(e.target.id==="reset"){cat="All";$("#q").value="";$("#model").value="All phones";document.querySelectorAll("#cats .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="All"));render();return;}
+  const card=e.target.closest(".card");if(!card)return;const id=+card.dataset.id;
+  const sw=e.target.closest("[data-col]");if(sw){pick[id]=sw.dataset.col;render();return;}
+  if(e.target.closest("[data-add]")){const i=bag.findIndex(b=>b.id===id&&b.col===pick[id]);if(i>=0)bag.splice(i,1);else bag.push({id,col:pick[id],q:1});save();render();}
+};
+/* drawer */
+function save(){try{localStorage.setItem("cw-bag",JSON.stringify(bag))}catch(e){}$("#bagN").textContent=bag.reduce((a,b)=>a+b.q,0);drawItems();}
+function msg(){const L=bag.map(b=>{const p=P.find(x=>x.id===b.id);return `• ${b.q} × ${p.n} (${b.col}) ${fmt(p.p*b.q)}`});
+  const tot=bag.reduce((a,b)=>a+P.find(x=>x.id===b.id).p*b.q,0);
+  return `Hi ${CONFIG.shop}! I'd like to enquire about:\n${L.join("\n")}\nEstimated total: ${fmt(tot)}\nPhone model: ${$("#cmodel").value||"-"}\nName: ${$("#cname").value||"-"}${$("#cnote").value?"\nNotes: "+$("#cnote").value:""}`;}
+function drawItems(){
+  $("#items").innerHTML=bag.length?bag.map((b,i)=>{const p=P.find(x=>x.id===b.id);return `<div class="li">${caseSVG(b.col,p.pat,48)}<div><b>${p.n}</b><br><small>${b.col} · ${fmt(p.p)}</small></div><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Fewer">−</button><span>${b.q}</span><button data-i="${i}" data-d="1" aria-label="More">+</button></div></div>`}).join("")+`<p style="text-align:right;font-weight:700">Estimated total ${fmt(bag.reduce((a,b)=>a+P.find(x=>x.id===b.id).p*b.q,0))}</p>`:`<p class="note" style="font-size:15px">Your list is empty. Tap + on any case to add it, or just send us a general enquiry.</p>`;
+  $("#sendWa").href=bag.length?waLink(msg()):waLink(`Hi ${CONFIG.shop}! I'm looking for a case for my ${$("#cmodel").value||"phone"}.`);
+}
+$("#items").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;const it=bag[+b.dataset.i];it.q+=+b.dataset.d;if(it.q<1)bag.splice(+b.dataset.i,1);save();render();};
+["cname","cmodel","cnote"].forEach(i=>$("#"+i).addEventListener("input",drawItems));
+const openD=v=>{$("#drawer").classList.toggle("open",v);if(v)$("#closeD").focus();};
+$("#bagBtn").onclick=()=>openD(true);$("#closeD").onclick=$("#sh").onclick=()=>openD(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openD(false)});
+/* static parts */
+const gen=waLink(`Hi ${CONFIG.shop}! I'd like to ask about phone cases for my `);
+["heroWa","contactWa","floatWa"].forEach(i=>{const a=$("#"+i);a.href=gen;a.target="_blank";a.rel="noopener"});
+$("#waTxt").textContent=CONFIG.waShow;$("#yr").textContent=new Date().getFullYear();
+$("#sgrid").innerHTML=SV.map(s=>`<div class="s"><svg viewBox="0 0 56 56">${s.ic}</svg><h3>${s.n}</h3><p>${s.d}</p><span class="from">${s.f}</span></div>`).join("");
+$("#rev").innerHTML=REV.map(r=>`<figure class="q" style="margin:0"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>${esc(r.t)}</blockquote><figcaption class="who"><span class="av">${r.w[0]}</span><span><b>${esc(r.w)}</b><br>${esc(r.m)}</span></figcaption></figure>`).join("");
+const step=d=>{const r=$("#rev"),c=r.firstElementChild;r.scrollBy({left:d*(c.offsetWidth+18),behavior:"smooth"})};
+$("#prev").onclick=()=>step(-1);$("#next").onclick=()=>step(1);
+$("#rev").addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+$("#faqs").innerHTML=FAQ.map(([q,a],i)=>`<details ${i?"":"open"}><summary>${q}</summary><p>${a}</p></details>`).join("");
+$("#menu").onclick=()=>{const l=$("#links"),o=l.classList.toggle("show");$("#menu").setAttribute("aria-expanded",o)};
+$("#links").onclick=e=>{if(e.target.tagName==="A")$("#links").classList.remove("show")};
+render();save();
+}
+</script>
+</body>
+</html>
